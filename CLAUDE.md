@@ -189,6 +189,16 @@ DEX P2P resmi Trac (github.com/Trac-Systems/intercom-dex, v0.1.13): pembeli meng
 - **Timer systemd WAJIB tahan reboot**: selain `OnBootSec`/`OnUnitActiveSec`, tambahkan `OnActiveSec=45s` (drop-in `<timer>.d/rearm.conf`), lalu cek `systemctl list-timers` → NEXT harus terisi. 19 Okt 2026 bridge HP mati ±1,5 hari karena timer watchdog diam setelah VPS2 reboot. VPS2 tidak punya cron.
 - Untuk edit file di VPS: jangan minta user copy-paste; pakai `vps "cat > /path/file <<'EOF' ... EOF"` atau base64 transfer.
 
+## SOP MINT AGENTIC WALLET (perintah user 1 Nov 2026: "ini yang sering saya bilang..tolong diaturkan")
+User tempel link/prompt mint â†’ kerjakan SENDIRI untuk 5 wallet agen (kamu, ibu, jessica, daniel, kakak), tanpa tanya ulang:
+1. Agent ID + Developer Mode + login baw 5 slot sudah ada. Sesi putus â†’ `/usr/local/sbin/baw-login <nama> <HOME>` (user setujui di app).
+2. Cek dulu: alamat kontrak resmi diambil dari situs proyek (halaman/JS/skill.md/deployments.json), bukan dari tweet/prompt orang; mint sudah buka; kuota per wallet; Agent ID wallet lolos gerbang (registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f` / `agentInfo`).
+3. **HANYA GRATIS (value 0)**. Berbayar dilewati, cukup lapor "dilewati: berbayar". Waspada argumen angka besar = batas bayar (CENSUS/BabyJagent).
+4. Simulasi eth_call + baw preview. Bersih (tanpa saldo keluar, approval, authority, risiko) â†’ **LANGSUNG execute** (`python3 -I /root/batch30/gmint.py <label> <kontrak> <calldata> <nama>`), lalu lapor hasil + tx. Tidak bersih â†’ stop, lapor.
+5. NFT hasil mint â†’ autolist (floor rarity; selisih â‰¤5% biarkan, >5% relist = floor; belum ada floor â†’ 4 USDT Ã—2 per tingkat). Token â†’ `/root/autosell/tokens.json`. Token yang baru bisa diklaim nanti â†’ timer klaim otomatis (contoh `hive-claim.timer`).
+6. Setelah NFT laku â†’ **izin market dicabut otomatis**: `approve` per token hilang sendiri saat NFT pindah; `setApprovalForAll` dicabut `nft-revoke.timer` (`/root/nftrevoke/revoke.cjs`, tiap 30 mnt) begitu wallet tidak pegang NFT koleksi itu lagi.
+7. Wallet utama 0xA10C & validator TIDAK ikut kecuali user sebut.
+
 ## KALAU BRIDGE 401 (token HP belum terdaftar di VPS2)
 Minta **kode daftar** ke owner (owner minta ke Claude laptop; kode 8 huruf, sekali pakai, berlaku 1 jam). Lalu jalankan (ganti KODE), kemudian ulang `vps "echo BRIDGE_OK && hostname"`:
 
