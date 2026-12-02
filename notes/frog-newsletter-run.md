@@ -2,6 +2,7 @@
 
 - **Accounts:** both were new free accounts made for this run. The v0 account was new (Vercel Hobby). The Nitrosend account was new and was created at "Save template". It had never sent through the Nitrosend MCP server before.
 - **Gallery copy:** I opened the "Nitrosend Email Marketing Templates" gallery on v0 and used "Open in" to copy it into my own team as a private chat. It was not published or deployed.
+- **The copy in my v0 account:** it is chat `gjC5nBRpNm4`, "Nitrosend Email Marketing Templates", in my team `redacted-frogs` (`/redacted-frogs/chat/nitrosend-email-marketing-templates-gjC5nBRpNm4`, visible only to me). v0 records it as created at 2026-11-27 14:15:10 UTC, 26 seconds after I opened the gallery page. The chat opens with "New chat started from template Nitrosend Email Marketing Templates", and its App Preview is the gallery. Its privacy is `private`, and it has no Vercel project and no Git connection, so it was never published or deployed. Screenshot of that chat (account name hidden): https://raw.githubusercontent.com/RedactedFrogs/claude-vps/660636c0d5a5fb23282a1eea09bb7c63877993b7/notes/v0-copy-gjC5nBRpNm4.jpg
 - **Design picked:** "Notion · welcome · Concept study". The id after `/try/templates/` in the editor is `study_notion_welcome_01`. It saved to my account as template 31188.
 - **Words I changed:**
   - The masthead now reads "Redacted Frogs".
