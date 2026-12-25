@@ -197,7 +197,7 @@ User tempel link/prompt mint â†’ kerjakan SENDIRI untuk 5 wallet agen (kamu
 4. Simulasi eth_call + baw preview. Bersih (tanpa saldo keluar, approval, authority, risiko) â†’ **LANGSUNG execute** (`python3 -I /root/batch30/gmint.py <label> <kontrak> <calldata> <nama>`), lalu lapor hasil + tx. Tidak bersih â†’ stop, lapor.
 5. NFT hasil mint â†’ autolist (floor rarity; selisih â‰¤5% biarkan, >5% relist = floor; belum ada floor â†’ 4 USDT Ã—2 per tingkat). Token â†’ `/root/autosell/tokens.json`. Token yang baru bisa diklaim nanti â†’ timer klaim otomatis (contoh `hive-claim.timer`).
 6. Setelah NFT laku â†’ **izin market dicabut otomatis**: `approve` per token hilang sendiri saat NFT pindah; `setApprovalForAll` dicabut `nft-revoke.timer` (`/root/nftrevoke/revoke.cjs`, tiap 30 mnt) begitu wallet tidak pegang NFT koleksi itu lagi.
-7. Wallet utama 0xA10C & validator TIDAK ikut kecuali user sebut.
+7. Wallet utama 0xA10C & validator IKUT mint gratis (26 Des 2026). Yang dilarang hanya mengosongkan/mengirim isinya tanpa perintah.
 
 ## KALAU BRIDGE 401 (token HP belum terdaftar di VPS2)
 Minta **kode daftar** ke owner (owner minta ke Claude laptop; kode 8 huruf, sekali pakai, berlaku 1 jam). Lalu jalankan (ganti KODE), kemudian ulang `vps "echo BRIDGE_OK && hostname"`:
